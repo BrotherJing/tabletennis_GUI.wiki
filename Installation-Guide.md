@@ -97,3 +97,4 @@ chmod +x qt-unified-linux-x64-2.0.5-2-online.run
 ### Tensorflow
 直接按照[官方文档](https://www.tensorflow.org/install/install_linux)安装。我用的是v1.1版本。另外还需要安装C++接口，参照[这个](https://github.com/cjweeks/tensorflow-cmake)。
 
+以上就是环境配置。最后按照每个repo里面的readme编译可执行文件然后运行。还有一些jupyter notebook也可以直接打开。
