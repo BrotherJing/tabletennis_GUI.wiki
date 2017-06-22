@@ -59,6 +59,7 @@ make check
 sudo make install
 sudo ldconfig
 ```
+
 装ｃａｆｆｅ。用的是自己改过源码的，在[这里](https://github.com/BrotherJing/caffe/tree/9c39740e605c3b5284254d47657faa0ca2dcfcc2)，应该在clone CNN_tabletennis的时候自动clone下来。先装caffe的python prerequisites
 ```
 sudo apt-get install python-pip
@@ -92,6 +93,7 @@ Qt，官网下的runfile
 chmod +x qt-unified-linux-x64-2.0.5-2-online.run 
 ./qt-unified-linux-x64-2.0.5-2-online.run 
 ```
+最后还要加个环境变量`CMAKE_PREFIX_PATH`，指向包含bin和lib文件夹的目录，比如我这里的`/home/ppb/Qt/5.8/gcc_64`。如果没有，最后cmake会找不的Qt的组件。
 
 ### Tensorflow
 直接按照[官方文档](https://www.tensorflow.org/install/install_linux)安装。我用的是v1.1版本。另外还需要安装C++接口，参照[这个](https://github.com/cjweeks/tensorflow-cmake)。
