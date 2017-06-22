@@ -1,4 +1,4 @@
-本文介绍在Linux下运行该系统需要进行的环境配置。要装的东西比较多，主要包括跟踪用的Caffe，轨迹预测用的Tensorflow（以后最好还是用同一个深度学习框架），OpenCV和Qt。在系统为Ubuntu16.04和显卡为GTX 1060的配置下亲测可用。
+本文介绍在Linux下运行该程序需要进行的环境配置。要装的东西比较多，主要包括跟踪用的Caffe，轨迹预测用的Tensorflow（以后最好还是用同一个深度学习框架），OpenCV和Qt。在系统为Ubuntu16.04和显卡为GTX 1060的配置下亲测可用。
 
 ### CUDA+CuDNN
 
@@ -60,6 +60,9 @@ sudo make install
 sudo ldconfig
 ```
 
+> Update:
+> 最近一次配环境Tensorflow用的protobuf版本变成３．２了。。所以这里应该先不要编译protobuf，先按下面Tensorflow部分编译完后，再继续caffe的编译。。
+
 装ｃａｆｆｅ。用的是自己改过源码的，在[这里](https://github.com/BrotherJing/caffe/tree/9c39740e605c3b5284254d47657faa0ca2dcfcc2)，应该在clone CNN_tabletennis的时候自动clone下来。先装caffe的python prerequisites
 ```
 sudo apt-get install python-pip
@@ -96,6 +99,13 @@ chmod +x qt-unified-linux-x64-2.0.5-2-online.run
 最后还要加个环境变量`CMAKE_PREFIX_PATH`，指向包含bin和lib文件夹的目录，比如我这里的`/home/ppb/Qt/5.8/gcc_64`。如果没有，最后cmake会找不的Qt的组件。
 
 ### Tensorflow
-直接按照[官方文档](https://www.tensorflow.org/install/install_linux)安装。我用的是v1.1版本。另外还需要安装C++接口，参照[这个](https://github.com/cjweeks/tensorflow-cmake)。
+直接按照[官方文档](https://www.tensorflow.org/install/install_linux)安装。我用的是v1.1版本。但我们的主程序是用C++写的，还需要安装Tensorflow的C++接口，参照[这个](https://github.com/cjweeks/tensorflow-cmake)。里面还讲了怎么装Eigen和Protobuf两个包。这两个我们都使用External方法，装在默认目录（/usr/local），这样Caffe也能找到Protobuf。
 
 以上就是环境配置。最后按照每个repo里面的readme编译可执行文件然后运行。还有一些jupyter notebook也可以直接打开。
+
+有的时候ubuntu原有的protobuf版本和我们的冲突，解决方法是把系统的备份一下，要用的时候再放回去。。
+```
+sudo find / -name libprotobuf*
+sudo cp /usr/lib/x86_64-linux-gnu/libprotobuf* ~/bak/
+sudo rm /usr/lib/x86_64-linux-gnu/libprotobuf*
+```
