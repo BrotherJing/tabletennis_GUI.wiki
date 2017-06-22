@@ -62,7 +62,6 @@ sudo ldconfig
 装ｃａｆｆｅ。用的是自己改过源码的，在[这里](https://github.com/BrotherJing/caffe/tree/9c39740e605c3b5284254d47657faa0ca2dcfcc2)，应该在clone CNN_tabletennis的时候自动clone下来。先装caffe的python prerequisites
 ```
 sudo apt-get install python-pip
-pip install numpy
 cd python/
 for req in $(cat requirements.txt); do pip install $req; done
 ```
