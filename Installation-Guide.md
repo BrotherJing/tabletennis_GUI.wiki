@@ -28,7 +28,7 @@ sudo sh '/home/ppb/Downloads/cuda_8.0.61_375.26_linux.run' --tmpdir=/opt/temp/
 gedit ~/.bashrc
 source ~/.bashrc
 ```
-测试是否安装成功
+重启，测试是否安装成功
 ```
 nvidia-smi
 ```
