@@ -59,16 +59,16 @@ make check
 sudo make install
 sudo ldconfig
 ```
-
-> Update:
-> 最近一次配环境Tensorflow用的protobuf版本变成３．２了。。所以这里应该先不要编译protobuf，先按下面Tensorflow部分编译完后，再继续caffe的编译。。
-
 装ｃａｆｆｅ。用的是自己改过源码的，在[这里](https://github.com/BrotherJing/caffe/tree/9c39740e605c3b5284254d47657faa0ca2dcfcc2)，应该在clone CNN_tabletennis的时候自动clone下来。先装caffe的python prerequisites
 ```
 sudo apt-get install python-pip
 cd python/
 for req in $(cat requirements.txt); do pip install $req; done
 ```
+
+> Update:
+> 这里有个坑。。requirements里面有python版本的protobuf，可能不是3.1.0的
+
 然后回到主目录，编译caffe，用cmake
 ```
 mkdir build && cd build
@@ -99,11 +99,11 @@ chmod +x qt-unified-linux-x64-2.0.5-2-online.run
 最后还要加个环境变量`CMAKE_PREFIX_PATH`，指向包含bin和lib文件夹的目录，比如我这里的`/home/ppb/Qt/5.8/gcc_64`。如果没有，最后cmake会找不的Qt的组件。
 
 ### Tensorflow
-直接按照[官方文档](https://www.tensorflow.org/install/install_linux)安装。我用的是v1.1版本。但我们的主程序是用C++写的，还需要安装Tensorflow的C++接口，参照[这个](https://github.com/cjweeks/tensorflow-cmake)。里面还讲了怎么装Eigen和Protobuf两个包。这两个我们都使用External方法，装在默认目录（/usr/local），这样Caffe也能找到Protobuf。
+直接按照[官方文档](https://www.tensorflow.org/install/install_linux)安装。我用的是v1.0版本。但我们的主程序是用C++写的，还需要安装Tensorflow的C++接口，参照[这个](https://github.com/cjweeks/tensorflow-cmake)。里面还讲了怎么装Eigen和Protobuf两个包。这两个我们都使用External方法，装在默认目录（/usr/local），这样Caffe也能找到Protobuf。
 
 以上就是环境配置。最后按照每个repo里面的readme编译可执行文件然后运行。还有一些jupyter notebook也可以直接打开。
 
-有的时候ubuntu原有的protobuf版本和我们的冲突，解决方法是把系统的备份一下，要用的时候再放回去。。
+有的时候ubuntu原有的protobuf版本和我们的冲突，解决方法是把系统的备份一下，要用的时候再放回去。。如果不放回去，会导致gedit，terminal等应用打不开。。如果忘了放回去，可以`Ctrl+Alt+F1`进入纯命令行界面，再复制回去。
 ```
 sudo find / -name libprotobuf*
 sudo cp /usr/lib/x86_64-linux-gnu/libprotobuf* ~/bak/
